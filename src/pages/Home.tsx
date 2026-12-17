@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Gallery from '../components/Gallery';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 
 const Home = () => {
@@ -31,7 +30,7 @@ const Home = () => {
       id: 'projects',
       title: 'Projects',
       icon: '🚀',
-      description: 'Learing as much as possible to stay well rounded and interesting',
+      description: 'Learning as much as possible to stay well-rounded and interesting',
       image: `${process.env.PUBLIC_URL}/images/coding.jpg`,
       position: 'right',
     },
@@ -71,8 +70,8 @@ const Home = () => {
           </p>
           
           <p className="hero-description">
-          I'm a Full-Stack Developer interested in the intersection of Computer Science and Psychology. Using Psychology to 
-          be a more throughful developer. 
+          I'm a Full-Stack Developer interested in the intersection of Computer Science and Psychology, using psychology to
+          be a more thoughtful developer.
           </p>
           
           <div className="hero-cta">
@@ -177,7 +176,7 @@ const Home = () => {
           <div className={`intro-card scale-in stagger-2 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">💻</div>
             <h3>Problem Solving</h3>
-            <p>Challenging myself to find solutions for complex task.</p>
+            <p>Challenging myself to find solutions for complex tasks.</p>
           </div>
           <div className={`intro-card scale-in stagger-3 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">🚀</div>

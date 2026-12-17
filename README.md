@@ -52,7 +52,7 @@
 
 ###
 
-<p align="left">I'm Jason Boyd from NYC Manhattan<br><br>- 🔭 I’m a full time student, but trying to work on projects in my free time<br>- 📚 I'm currently working on my personal portfolio website which you can see in my Github (labeled my username :) <br>- ⚡ Actively training for a half marathon! </p>
+<p align="left">I'm Jason Boyd from NYC Manhattan<br><br>- 🔭 I’m a full-time student, but trying to work on projects in my free time<br>- 📚 I'm currently working on my personal portfolio website which you can see in my GitHub (labeled my username :) <br>- ⚡ Actively training for a half marathon! </p>
 
 ###
 

@@ -49,7 +49,7 @@ const About = () => {
             I'm a Computer Science student with a deep passion for building technology that makes learning more personal and accessible. My interest began with curiosity about how people learn and how software can adapt to individual needs, and it quickly grew into a drive to create tools that blend thoughtful design with real-world impact.
           </p>
           <p className={`bio-text fade-in-left stagger-2 ${bioAnim.isVisible ? 'visible' : ''}`}>
-            When I'm not coding, you'll find me probably outside. I love to run, go to the gym, read outside, or hangout with friends (all while music is playing in the background). Oh, and food! I am a man that can eat, so I cook and try new resturants often! 
+            When I'm not coding, you'll probably find me outside. I love to run, go to the gym, read outside, or hang out with friends (all while music is playing in the background). Oh, and food! I am a man that can eat, so I cook and try new restaurants often!
           </p>
         </div>
       </section>
