@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Gallery from '../components/Gallery';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 
 const Home = () => {
@@ -7,22 +8,22 @@ const Home = () => {
   const aboutMeAnim = useScrollAnimation();
   const introAnim = useScrollAnimation();
 
-  const [activeImage, setActiveImage] = useState(`${process.env.PUBLIC_URL}/images/default.jpg`);
+  const [activeImage, setActiveImage] = useState(`${process.env.PUBLIC_URL}/images/marathon.jpg`);
 
   const aboutCards = [
     {
       id: 'school',
       title: 'Education',
       icon: '🎓',
-      description: 'Double Major passonate about learning and growth',
-      image: `${process.env.PUBLIC_URL}/images/school.jpg`,
+      description: 'Computer Science & Psychology double major at Wake Forest, graduating May 2027',
+      image: `${process.env.PUBLIC_URL}/images/tutoring.jpg`,
       position: 'top',
     },
     {
       id: 'experience',
       title: 'Experience',
       icon: '💼',
-      description: 'Building real-world skills through projects and research',
+      description: 'Software Engineering Intern at Spotify, summer 2026',
       image: `${process.env.PUBLIC_URL}/images/experience.jpg`,
       position: 'left',
     },
@@ -30,15 +31,15 @@ const Home = () => {
       id: 'projects',
       title: 'Projects',
       icon: '🚀',
-      description: 'Creating predictive models, web applications, and games to be as well rounded as possible',
-      image: `${process.env.PUBLIC_URL}/images/projects.jpg`,
+      description: 'Learing as much as possible to stay well rounded and interesting',
+      image: `${process.env.PUBLIC_URL}/images/coding.jpg`,
       position: 'right',
     },
     {
       id: 'interests',
       title: 'Interests',
       icon: '✨',
-      description: 'AI, music, and phsycial fitness',
+      description: '4 words: Running, Gym, Cooking, Music',
       image: `${process.env.PUBLIC_URL}/images/interests.jpg`,
       position: 'bottom',
     },
@@ -66,12 +67,12 @@ const Home = () => {
           </h1>
           
           <p className="hero-tagline">
-            Computer Science & Psycholgy Student
+            Computer Science & Psychology Student · Former SWE Intern at Spotify
           </p>
           
           <p className="hero-description">
-          I'm a Full-Stack Developer interested in the intersection of Computer Science and Psychology, 
-          focused on personalized education for students with autism.
+          I'm a Full-Stack Developer interested in the intersection of Computer Science and Psychology. Using Psychology to 
+          be a more throughful developer. 
           </p>
           
           <div className="hero-cta">
@@ -98,7 +99,7 @@ const Home = () => {
               key={card.id}
               className={`about-card about-card-${card.position}`}
               onMouseEnter={() => setActiveImage(card.image)}
-              onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/default.jpg`)}
+              onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/marathon.jpg`)}
             >
               <span className="about-card-icon">{card.icon}</span>
               <h3 className="about-card-title">{card.title}</h3>
@@ -112,7 +113,7 @@ const Home = () => {
                 key={card.id}
                 className={`about-card about-card-${card.position}`}
                 onMouseEnter={() => setActiveImage(card.image)}
-                onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/default.jpg`)}
+                onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/marathon.jpg`)}
               >
                 <span className="about-card-icon">{card.icon}</span>
                 <h3 className="about-card-title">{card.title}</h3>
@@ -134,7 +135,7 @@ const Home = () => {
                 key={card.id}
                 className={`about-card about-card-${card.position}`}
                 onMouseEnter={() => setActiveImage(card.image)}
-                onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/default.jpg`)}
+                onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/marathon.jpg`)}
               >
                 <span className="about-card-icon">{card.icon}</span>
                 <h3 className="about-card-title">{card.title}</h3>
@@ -148,7 +149,7 @@ const Home = () => {
               key={card.id}
               className={`about-card about-card-${card.position}`}
               onMouseEnter={() => setActiveImage(card.image)}
-              onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/default.jpg`)}
+              onMouseLeave={() => setActiveImage(`${process.env.PUBLIC_URL}/images/marathon.jpg`)}
             >
               <span className="about-card-icon">{card.icon}</span>
               <h3 className="about-card-title">{card.title}</h3>
@@ -157,6 +158,8 @@ const Home = () => {
           ))}
         </div>
       </section>
+
+      {/* <Gallery /> */}
 
       <section 
         ref={introAnim.ref}
@@ -169,17 +172,17 @@ const Home = () => {
           <div className={`intro-card scale-in stagger-1 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">🎨</div>
             <h3>Web Design</h3>
-            <p>Creating visually appealing and user-friendly interfaces</p>
+            <p>Creating visually appealing websites and interfaces with tools like Figma</p>
           </div>
           <div className={`intro-card scale-in stagger-2 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">💻</div>
-            <h3>Development</h3>
-            <p>Building learning and predictive algorithms on various types of data</p>
+            <h3>Problem Solving</h3>
+            <p>Challenging myself to find solutions for complex task</p>
           </div>
           <div className={`intro-card scale-in stagger-3 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">🚀</div>
-            <h3>Problem Solving</h3>
-            <p>Turning challenges into elegant solutions</p>
+            <h3>Having Fun</h3>
+            <p>I don't have all the answers. But I love finding them!</p>
           </div>
         </div>
       </section>

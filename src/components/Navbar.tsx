@@ -10,6 +10,7 @@ const Navbar = () => {
   const navLinks = [
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About' },
+    { path: '/experience', label: 'Experience' },
     { path: '/projects', label: 'Projects' },
     { path: '/contact', label: 'Contact' },
   ];
@@ -20,7 +21,7 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          Jason
+          Jason Boyd
         </Link>
 
         <div className="navbar-actions">

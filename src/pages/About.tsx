@@ -8,10 +8,10 @@ const About = () => {
   const eduAnim = useScrollAnimation();
 
   const skills = [
-    { category: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS', 'java'] },
-    { category: 'Frameworks/ Libraries', items: ['React', 'Node.js', 'PyTorch', 'TensorFlow', 'NetworkX'] },
-    { category: 'Tools', items: ['Git', 'VS Code', 'Vite', 'Docker'] },
-    // { category: 'Databases', items: ['PostgreSQL', 'MongoDB', 'Firebase'] },
+    { category: 'Languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Swift', 'HTML', 'CSS'] },
+    { category: 'Frameworks / Libraries', items: ['React', 'Node.js', 'Tailwind CSS', 'PyTorch', 'TensorFlow', 'Pandas', 'NumPy', 'NetworkX', 'Matplotlib'] },
+    { category: 'Cloud / Tools', items: ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Git', 'GitHub', 'Vite', 'VS Code', 'Jupyter', 'A/B Testing'] },
+    { category: 'Backend / Data', items: ['PostgreSQL', 'SQL', 'REST APIs', 'Message Queues', 'Machine Learning'] },
   ];
 
   return (
@@ -49,7 +49,7 @@ const About = () => {
             I'm a Computer Science student with a deep passion for building technology that makes learning more personal and accessible. My interest began with curiosity about how people learn and how software can adapt to individual needs, and it quickly grew into a drive to create tools that blend thoughtful design with real-world impact.
           </p>
           <p className={`bio-text fade-in-left stagger-2 ${bioAnim.isVisible ? 'visible' : ''}`}>
-            When I'm not coding, you'll find me exploring research at the intersection of Computer Science and Psychology, experimenting with new full-stack ideas, or working on projects focused on personalized education for students with autism. I believe in continuous learning, human-centered design, and using technology to build experiences that genuinely help others thrive.
+            When I'm not coding, you'll find me probably outside. I love to run, go to the gym, read outside, or hangout with friends (all while music is playing in the background). Oh, and food! I am a man that can eat, so I cook and try new resturants often! 
           </p>
         </div>
       </section>
@@ -86,7 +86,7 @@ const About = () => {
         <div className={`education-card fade-in-right stagger-1 ${eduAnim.isVisible ? 'visible' : ''}`}>
           <div className="education-header">
             <h3 className="education-degree">Bachelor of Arts in Computer Science</h3>
-            <span className="education-year">2023 - Present</span>
+            <span className="education-year">2023 – May 2027 (expected)</span>
           </div>
           <p className="education-school">Wake Forest University</p>
           <p className="education-details">
@@ -98,12 +98,26 @@ const About = () => {
         <div className={`education-card fade-in-right stagger-1 ${eduAnim.isVisible ? 'visible' : ''}`}>
           <div className="education-header">
             <h3 className="education-degree">Bachelor of Arts in Psychology</h3>
-            <span className="education-year">2023 - Present</span>
+            <span className="education-year">2023 – May 2027 (expected)</span>
           </div>
           <p className="education-school">Wake Forest University</p>
           <p className="education-details">
           I’m deeply interested in psychology because I’ve always been curious about why people think, feel, and behave the way they do. I enjoy exploring the patterns behind human decision-making, personality, motivation, and how our experiences shape the way we see the world.
           </p>
+        </div>
+        <div className={`education-card fade-in-right stagger-1 ${eduAnim.isVisible ? 'visible' : ''}`}>
+          <div className="education-header">
+            <h3 className="education-degree">Honors &amp; Coursework</h3>
+          </div>
+          <ul className="detail-list">
+            <li>GPA: 3.80</li>
+            <li>Dean's List: 2023, 2024, 2025, 2026</li>
+            <li>Maple Scholar</li>
+            <li>
+              Relevant coursework: Artificial Intelligence, Computational Analysis of Big Data, Complex Networks,
+              Computer Systems, Data Structures and Algorithms, Cloud Computing, Reinforcement Learning
+            </li>
+          </ul>
         </div>
       </section>
     </main>
