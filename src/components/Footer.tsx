@@ -5,7 +5,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <p className="footer-text">
-          © {currentYear} Jason. All rights reserved.
+          © {currentYear} Jason Boyd. All rights reserved.
         </p>
         <div className="footer-links">
           <a

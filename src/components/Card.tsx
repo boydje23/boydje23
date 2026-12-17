@@ -1,15 +1,17 @@
 interface CardProps {
   title: string;
+  date?: string;
   description: string;
   tags?: string[];
   link?: string;
   linkText?: string;
 }
 
-const Card = ({ title, description, tags, link, linkText }: CardProps) => {
+const Card = ({ title, date, description, tags, link, linkText }: CardProps) => {
   return (
     <div className="card">
       <h3 className="card-title">{title}</h3>
+      {date && <p className="card-date">{date}</p>}
       <p className="card-description">{description}</p>
       
       {tags && tags.length > 0 && (
