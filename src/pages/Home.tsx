@@ -172,12 +172,12 @@ const Home = () => {
           <div className={`intro-card scale-in stagger-1 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">🎨</div>
             <h3>Web Design</h3>
-            <p>Creating visually appealing websites and interfaces with tools like Figma</p>
+            <p>Creating visually appealing websites and interfaces with tools like Figma.</p>
           </div>
           <div className={`intro-card scale-in stagger-2 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">💻</div>
             <h3>Problem Solving</h3>
-            <p>Challenging myself to find solutions for complex task</p>
+            <p>Challenging myself to find solutions for complex task.</p>
           </div>
           <div className={`intro-card scale-in stagger-3 ${introAnim.isVisible ? 'visible' : ''}`}>
             <div className="intro-icon">🚀</div>
