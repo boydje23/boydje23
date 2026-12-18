@@ -31,7 +31,7 @@ const About = () => {
        <div className="avatar-container">
         <div className="avatar">
           <img 
-          src={`${process.env.PUBLIC_URL}/images/avatar.jpg`} 
+          src={`${process.env.PUBLIC_URL}/images/avatar.png`} 
           alt="Jason" 
           className="avatar-image"
           />
