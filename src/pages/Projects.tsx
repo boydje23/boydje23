@@ -1,4 +1,4 @@
-import Card from '../components/Card';
+import Card, { CardImage } from '../components/Card';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 
 interface Project {
@@ -7,6 +7,12 @@ interface Project {
   description: string;
   tags: string[];
   link?: string;
+  // Optional. Use a real screenshot in public/images/projects/ with alt text
+  // that says what it shows, e.g.
+  // image: { src: `${process.env.PUBLIC_URL}/images/projects/example.png`, alt: '...' },
+  image?: CardImage;
+  // Optional URL of a running version of the project.
+  demo?: string;
 }
 
 const featuredProjects: Project[] = [
@@ -97,7 +103,7 @@ const ProjectGrid = ({ heading, projects }: { heading: string; projects: Project
             key={project.title}
             className={`scale-in stagger-${(index % 3) + 1} ${visible}`}
           >
-            <Card {...project} linkText="View on GitHub" />
+            <Card {...project} demoLink={project.demo} linkText="View on GitHub" />
           </div>
         ))}
       </div>

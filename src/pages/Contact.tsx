@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
 import useScrollAnimation from '../hooks/useScrollAnimation';
+import { CONTACT_EMAIL, buildMailtoUrl, openMailto } from '../utils/mailto';
 
 const Contact = () => {
   const heroAnim = useScrollAnimation();
@@ -10,12 +11,16 @@ const Contact = () => {
     email: '',
     message: '',
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [draftOpened, setDraftOpened] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  // There is no backend, so the form opens a pre-filled email in the visitor's
+  // own mail app. Nothing is sent from here, and the fields are kept so the
+  // visitor can try again or copy the text.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
+    if (!e.currentTarget.checkValidity()) return;
+    openMailto(buildMailtoUrl(formData));
+    setDraftOpened(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -49,7 +54,7 @@ const Contact = () => {
               <span className="contact-icon">📧</span>
               <div>
                 <h3>Email</h3>
-                <a href="mailto:eboyd.jason@gmail.com">eboyd.jason@gmail.com</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               </div>
             </div>
             <div className="contact-method">
@@ -74,64 +79,56 @@ const Contact = () => {
         </div>
 
         <div className={`contact-form-container fade-in-right stagger-1 ${contentAnim.isVisible ? 'visible' : ''}`}>
-          {isSubmitted ? (
-            <div className="form-success">
-              <span className="success-icon">✓</span>
-              <h3>Message Sent!</h3>
-              <p>Thank you for reaching out. I'll get back to you soon.</p>
-              <button 
-                className="btn btn-primary"
-                onClick={() => setIsSubmitted(false)}
-              >
-                Send Another Message
-              </button>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                placeholder="Your name"
+              />
             </div>
-          ) : (
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label htmlFor="name">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Your name"
-                />
-              </div>
-              
-              <div className="form-group">
-                <label htmlFor="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  placeholder="your@email.com"
-                />
-              </div>
-              
-              <div className="form-group">
-                <label htmlFor="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  placeholder="Your message..."
-                  rows={5}
-                />
-              </div>
-              
-              <button type="submit" className="btn btn-primary btn-full">
-                Send Message
-              </button>
-            </form>
-          )}
+            
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                placeholder="your@email.com"
+              />
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                placeholder="Your message..."
+                rows={5}
+              />
+            </div>
+            
+            <button type="submit" className="btn btn-primary btn-full">
+              Open in Email App
+            </button>
+
+            <p className="form-note" role="status">
+              {draftOpened
+                ? <>Your email app should now have a draft ready for you to send. If nothing opened, email me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
+                : <>This opens a pre-filled email in your own email app. Nothing is sent until you send it there.</>}
+            </p>
+          </form>
         </div>
       </section>
     </main>
